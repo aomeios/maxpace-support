@@ -1,7 +1,12 @@
-# MaxPace Official Legal & Support Documents
+# MaxPace — Official Website, Support Center & Legal Policies
 
-Official public Privacy Policy, Terms of Use, and Support documentation for **MaxPace** (iOS & Android).
+Official trilingual (`繁體中文` / `English` / `日本語`) zero-tracker website, customer support hub, privacy policy, and subscription terms for **MaxPace** (iOS & Android).
 
-- [Privacy Policy / 隱私權政策 / プライバシーポリシー](./PRIVACY_POLICY.md)
-- [Terms of Use / 使用條款 / 利用規約](./TERMS_OF_USE.md)
-- [Support / 技術支援](./SUPPORT.md)
+- **Official Website**: [https://aomeios.github.io/myplan-support/](https://aomeios.github.io/myplan-support/)
+  - Traditional Chinese: `?lang=zh`
+  - English: `?lang=en`
+  - Japanese: `?lang=ja`
+- **Support & FAQ**: [https://aomeios.github.io/myplan-support/support.html](https://aomeios.github.io/myplan-support/support.html) ([Markdown](./SUPPORT.md))
+- **Privacy Policy**: [https://aomeios.github.io/myplan-support/privacy.html](https://aomeios.github.io/myplan-support/privacy.html) ([Markdown](./PRIVACY_POLICY.md))
+- **Terms of Use**: [https://aomeios.github.io/myplan-support/terms.html](https://aomeios.github.io/myplan-support/terms.html) ([Markdown](./TERMS_OF_USE.md))
+- **Direct Support Email**: `aomeios@yahoo.com.tw`

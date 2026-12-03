@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-active-lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <title>MaxPace — 動態容量衝刺排程器 | Capacity-First Sprint Study Planner</title>
+  <meta name="description" content="MaxPace is a 100% local-first, capacity-ceiling dynamic workload and study sprint planner for working professionals preparing for PMP, CFA, CPA, AWS, bar exams, and coding interviews.">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/icon.png">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script src="./assets/site.js" defer></script>
+</head>
+<body
+  data-title-zh="MaxPace — 專為在職衝刺者設計的動態容量排程器"
+  data-title-en="MaxPace — Capacity-First Sprint Study &amp; Goal Planner"
+  data-title-ja="MaxPace — 社会人の難関資格・目標達成のための動的負荷バランス計画">
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/icon.png" alt="MaxPace Icon">
+        <span>MaxPace</span>
+        <span class="brand-badge">Local-First</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html" class="active">
+          <span data-lang="zh">產品首頁</span>
+          <span data-lang="en">Overview</span>
+          <span data-lang="ja">ホーム</span>
+        </a>
+        <a href="#engine">
+          <span data-lang="zh">五層排程引擎</span>
+          <span data-lang="en">5-Layer Engine</span>
+          <span data-lang="ja">5層エンジン</span>
+        </a>
+        <a href="#compare">
+          <span data-lang="zh">差異比較</span>
+          <span data-lang="en">Why MaxPace</span>
+          <span data-lang="ja">他社比較</span>
+        </a>
+        <a href="#pricing">
+          <span data-lang="zh">方案定價</span>
+          <span data-lang="en">Pricing</span>
+          <span data-lang="ja">料金プラン</span>
+        </a>
+        <a href="./support.html">
+          <span data-lang="zh">技術支援與 FAQ</span>
+          <span data-lang="en">Support &amp; FAQ</span>
+          <span data-lang="ja">サポート・FAQ</span>
+        </a>
+        <a href="./privacy.html">
+          <span data-lang="zh">隱私權政策</span>
+          <span data-lang="en">Privacy</span>
+          <span data-lang="ja">プライバシー</span>
+        </a>
+        <a href="./terms.html">
+          <span data-lang="zh">使用條款</span>
+          <span data-lang="en">Terms</span>
+          <span data-lang="ja">利用規約</span>
+        </a>
+      </nav>
+      <div class="lang-switcher" role="group" aria-label="Language Switcher">
+        <button type="button" class="lang-btn active" data-set-lang="zh">繁中</button>
+        <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-set-lang="ja">日本語</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <img src="./assets/icon.png" alt="MaxPace Monogram" class="hero-icon">
+        <div>
+          <span class="eyebrow">
+            <span data-lang="zh">⚡ 容量天花板先行・本機 OCR 2.0・零逾期罪惡感</span>
+            <span data-lang="en">⚡ Capacity Ceiling First · On-Device OCR 2.0 · Zero Overdue Guilt</span>
+            <span data-lang="ja">⚡ 可処分時間ベース・端末内 OCR 2.0・挫折ゼロの動的再配分</span>
+          </span>
+        </div>
+
+        <h1 data-lang="zh">先看清真實剩餘容量，<br><span class="accent-text">再穩健完封每一場在職硬仗</span></h1>
+        <h1 data-lang="en">See Your True Net Capacity First.<br><span class="accent-text">Crush Every High-Stakes Deadline.</span></h1>
+        <h1 data-lang="ja">本当の残り時間を先に可視化し、<br><span class="accent-text">働きながら難関目標を完走する。</span></h1>
+
+        <p class="hero-sub" data-lang="zh">
+          MaxPace 專為白天兼顧正職與家庭的高壓成果衝刺者（在職國考、PMP / CFA / CPA / AWS 證照、工程師刷題與碩博論文）打造。先扣除工作與生活作息算出真實可支配分鐘數，再將百頁厚書與題庫動態切分為不製造挫敗感的每日切片。
+        </p>
+        <p class="hero-sub" data-lang="en">
+          Built for time-constrained working professionals tackling PMP, CFA, CPA, AWS, Bar exams, coding interviews, and thesis deadlines. MaxPace computes your real net available minutes from your weekly routine first, then slices 500-page books and question banks into flexible daily chunks.
+        </p>
+        <p class="hero-sub" data-lang="ja">
+          本業や家庭と両立しながら難関資格（PMP・CFA・AWS・会計士・国家試験）や転職対策・論文執筆に挑む社会人のための動的負荷バランス型スケジューラ。勤務・通勤・家事を差し引いた「本当に使える時間」から日々の学習チャンクを自動算出します。
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6841962646" target="_blank" rel="noopener noreferrer">
+            <span data-lang="zh"> App Store 下載 (iOS)</span>
+            <span data-lang="en"> Download on the App Store</span>
+            <span data-lang="ja"> App Store で入手 (iOS)</span>
+          </a>
+          <a class="btn btn-play" href="#android-early-access" data-open-android-modal>
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+              <path d="M4.5 3.4c-.3.32-.5.8-.5 1.4v14.4c0 .6.2 1.08.5 1.4l.08.07L13.1 12.1v-.2L4.58 3.33l-.08.07z" fill="#34d399"/>
+              <path d="M15.94 14.95l-2.84-2.85v-.2l2.84-2.85.07.04 3.36 1.91c.96.54.96 1.43 0 1.98l-3.36 1.91-.07.06z" fill="#fbbf24"/>
+              <path d="M16.01 14.89L13.1 12 4.5 20.6c.32.34.84.38 1.44.04l10.07-5.75z" fill="#f43f5e"/>
+              <path d="M16.01 9.11L5.94 3.36C5.34 3.02 4.82 3.06 4.5 3.4L13.1 12l2.91-2.89z" fill="#38bdf8"/>
+            </svg>
+            <span data-lang="zh">Google Play 取得 (Android)</span>
+            <span data-lang="en">Get on Google Play</span>
+            <span data-lang="ja">Google Play で入手</span>
+            <span class="btn-badge">
+              <span data-lang="zh">即將開放</span>
+              <span data-lang="en">Coming Soon</span>
+              <span data-lang="ja">順次公開</span>
+            </span>
+          </a>
+          <a class="btn btn-outline" href="./support.html">
+            <span data-lang="zh">技術支援與 FAQ ➔</span>
+            <span data-lang="en">Support &amp; FAQ ➔</span>
+            <span data-lang="ja">サポート・FAQ ➔</span>
+          </a>
+        </div>
+
+        <div class="trust-strip">
+          <div class="trust-pill">
+            <strong>L1–L5 Engine</strong>
+            <span data-lang="zh">容量計算、逆向攤提、完封模擬與無痛降載五層引擎</span>
+            <span data-lang="en">5-layer mathematical engine: capacity, pacing, calibration &amp; rollover</span>
+            <span data-lang="ja">容量算出・逆算配分・完走予測・負荷軽減の5層純粋エンジン</span>
+          </div>
+          <div class="trust-pill">
+            <strong>On-Device OCR 2.0</strong>
+            <span data-lang="zh">本機辨識實體書單頁碼目錄，或 10 秒免拍照快速切分</span>
+            <span data-lang="en">Scan book TOCs locally via Apple Vision / ML Kit or split in 10s</span>
+            <span data-lang="ja">書籍目次を端末内で文字認識＋10秒高速範囲ビルダー搭載</span>
+          </div>
+          <div class="trust-pill">
+            <strong>100% Local-First</strong>
+            <span data-lang="zh">免註冊雲端帳號、零行為追蹤 SDK、本官網亦零 Cookie</span>
+            <span data-lang="en">No cloud account, zero tracking/ad SDKs, zero web cookies</span>
+            <span data-lang="ja">アカウント登録不要・追跡SDKゼロ・当サイトもCookieゼロ</span>
+          </div>
+          <div class="trust-pill">
+            <strong>From $1.99 / mo</strong>
+            <span data-lang="zh">免費版永久開放五層核心排程；支援年繳 $14.99 與買斷制</span>
+            <span data-lang="en">Generous forever-free core; $14.99/yr or one-time Lifetime option</span>
+            <span data-lang="ja">基本5層計画は永久無料・年額 $14.99 または買い切りプラン</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real App Screen Showcase -->
+    <section class="section" style="padding-top: 24px;">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-lang="zh">一目了然的專業衝刺座艙</h2>
+          <h2 data-lang="en">A Cockpit Built for Real-World Execution</h2>
+          <h2 data-lang="ja">迷わず実行に集中できるプロ仕様コックピット</h2>
+          <p data-lang="zh">拒絕花俏遊戲化與社群干擾，每一屏都只為「幫你在有限下班時間內如期完封目標」而設計。</p>
+          <p data-lang="en">Zero student chatrooms or gimmicks — every screen is engineered to protect focus and finish on time.</p>
+          <p data-lang="ja">SNSノイズや子供向け演出を排除し、限られた時間で確実に完走することだけに特化。</p>
+        </div>
+
+        <div class="showcase-grid">
+          <div class="device-card">
+            <img src="./assets/screen-today.jpg" alt="MaxPace Today Capacity Ceiling" loading="lazy">
+            <h3 data-lang="zh">今日真實容量天花板與建議切片</h3>
+            <h3 data-lang="en">Today Capacity Ceiling &amp; Daily Chunks</h3>
+            <h3 data-lang="ja">今日の可処分時間と推奨チャンク</h3>
+            <p data-lang="zh">即時顯示安全／警戒／超載燈號與完封率，直接點擊即可啟動沉浸式番茄鐘打卡。</p>
+            <p data-lang="en">See safe/warning/overload status and completion odds at a glance, with built-in Zen focus timer.</p>
+            <p data-lang="ja">残り可処分時間と完走確率を一目で把握し、ワンタップで集中タイマーを開始。</p>
+          </div>
+
+          <div class="device-card">
+            <img src="./assets/screen-scope.jpg" alt="MaxPace 10-Second Rapid Scope Builder" loading="lazy">
+            <h3 data-lang="zh">10 秒免拍照快速範圍切分</h3>
+            <h3 data-lang="en">10-Second Rapid Scope Splitter</h3>
+            <h3 data-lang="ja">10秒・カメラ不要の高速範囲分割</h3>
+            <p data-lang="zh">輸入教材起訖頁碼或總題數（如 1–150 頁），自動均分切片並預覽時長，支援一鍵復原與重做。</p>
+            <p data-lang="en">Enter pages 1–150 or 300 questions to preview balanced slices in seconds — with instant Undo/Redo.</p>
+            <p data-lang="ja">ページ範囲や問題数を入力するだけで自動分割＆所要時間をプレビュー（Undo/Redo対応）。</p>
+          </div>
+
+          <div class="device-card">
+            <img src="./assets/screen-retro.jpg" alt="MaxPace 364-Day Execution Heatmap" loading="lazy">
+            <h3 data-lang="zh">364 天執行熱力圖與真實速率覆盤</h3>
+            <h3 data-lang="en">364-Day Heatmap &amp; Pace Calibration</h3>
+            <h3 data-lang="ja">364日ヒートマップと実績ペース補正</h3>
+            <p data-lang="zh">完整記錄一整年推進軌跡，並依真實打卡速度自動校準後續章節的預估時間。</p>
+            <p data-lang="en">Visualize 52 weeks of consistency while L4 automatically calibrates future time estimates from real check-ins.</p>
+            <p data-lang="ja">年間52週の積み上げを可視化し、実際の消化速度から今後の見積時間を自動補正。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 Core Capabilities -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-lang="zh">專治「計畫趕不上加班」的六大核心武器</h2>
+          <h2 data-lang="en">Six Core Weapons When Work &amp; Life Collide</h2>
+          <h2 data-lang="ja">「残業で計画が崩れる」を根本解決する6つの武器</h2>
+          <p data-lang="zh">傳統待辦清單假設你每天都有無限時間；MaxPace 則承認真實人生充滿變數。</p>
+          <p data-lang="en">Static spreadsheets break the first day you work late. MaxPace adapts dynamically without losing sight of D-Day.</p>
+          <p data-lang="ja">固定スケジュール表は一度の残業で破綻します。MaxPace は変化を前提に毎日最適化します。</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">📊</div>
+            <h3 data-lang="zh">容量天花板先行（Ceiling First）</h3>
+            <h3 data-lang="en">Capacity Ceiling First</h3>
+            <h3 data-lang="ja">可処分時間の先行算出</h3>
+            <p data-lang="zh">內建每週生活作息骨架（正職、通勤、睡眠、家庭瑣事）與休假／加班單日例外，先看清真實剩餘分鐘數再排進度，絕不自欺欺人塞爆行程。</p>
+            <p data-lang="en">Define work, commute, sleep, and family blocks on your weekly Life Skeleton first — plus holiday/overtime exceptions — so you never overcommit.</p>
+            <p data-lang="ja">勤務・通勤・睡眠・家事の週間ルーティンと休日・残業の例外設定から、本当に使える残り分数を先に算出します。</p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🧩</div>
+            <h3 data-lang="zh">意圖與每日切片絕對分離</h3>
+            <h3 data-lang="en">Intent vs. Dynamic Daily Chunks</h3>
+            <h3 data-lang="ja">目標総量と日次チャンクの分離</h3>
+            <p data-lang="zh">你的原始承諾（如「啃完 PMBOK 250 頁」）神聖不可侵犯；每日切片（DailyChunk）則可隨當日容量一鍵順延重算，徹底告別滿滿紅字「已逾期」的心理崩潰。</p>
+            <p data-lang="en">Your total commitment (e.g., 250 pages or 300 LeetCode problems) stays locked while Daily Chunks fluidly rebalance — zero red "Overdue" shame.</p>
+            <p data-lang="ja">「テキスト250ページ完読」という元の目標総量はそのままに、日次チャンクだけを柔軟に再計算。赤字の期限切れストレスをゼロに。</p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">📷</div>
+            <h3 data-lang="zh">OCR 2.0 雙模式目錄與課表辨識</h3>
+            <h3 data-lang="en">Dual-Mode On-Device OCR 2.0</h3>
+            <h3 data-lang="ja">端末内完結 OCR 2.0（目次・時間割）</h3>
+            <p data-lang="zh">支援自由裁切框選、空間座標斷行縫合，即使實體書目錄只印「起始頁碼」，填入全書末頁即可一鍵自動推算所有章節迄頁並批次匯入。</p>
+            <p data-lang="en">Interactive crop + 2D spatial line stitching automatically infers missing chapter end-pages from single-page book TOCs — 100% offline.</p>
+            <p data-lang="ja">自由トリミングと2次元座標行結合により、開始ページしか載っていない書籍目次でも最終ページ入力だけで全章の範囲を自動補完。</p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🎯</div>
+            <h3 data-lang="zh">D-Day 倒數與柏拉圖 80% 弱項圖</h3>
+            <h3 data-lang="en">D-Day Pacing &amp; Pareto 80% Diagnosis</h3>
+            <h3 data-lang="ja">D-Day逆算＆パレート80%弱点分析</h3>
+            <p data-lang="zh">支援正式考期與階段模考里程碑，登錄模考成績後自動繪製雙軸柏拉圖 80% 累積弱項曲線，把最寶貴的下班精力精準投向關鍵失分區。</p>
+            <p data-lang="en">Track target deadlines and mock exam scores with a dual-scale Pareto 80% chart that pinpoints the exact modules costing you the most points.</p>
+            <p data-lang="ja">試験日から逆算配分するだけでなく、模試スコアからパレート図（80%ライン）を自動生成し、最優先で潰すべき弱点分野を特定します。</p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🛡️</div>
+            <h3 data-lang="zh">L5 智能斷捨離（MVP 及格線保衛）</h3>
+            <h3 data-lang="en">L5 Smart MVP Descope Guard</h3>
+            <h3 data-lang="ja">L5 合格ライン防衛デスコープ</h3>
+            <p data-lang="zh">當考前突發連續出差導致時間嚴重不足時，系統提供可復原的「保衛核心權重模組、暫緩低權重支線」降載建議，陪你守住及格門檻。</p>
+            <p data-lang="en">When unexpected work crunches shrink remaining capacity below safe thresholds, L5 suggests reversible MVP descope options to protect passing core topics.</p>
+            <p data-lang="ja">急な出張や繁忙期で残り時間が逼迫した際、重要度の低い範囲を一時除外して合格コア範囲を死守する提案（Undo可能）を行います。</p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">📡</div>
+            <h3 data-lang="zh">區網 P2P 加密同步與 5 款護眼主題</h3>
+            <h3 data-lang="en">Local Wi-Fi P2P Sync &amp; 5 Eye-Care Themes</h3>
+            <h3 data-lang="ja">同一Wi-Fi P2P同期＆5種の目に優しいテーマ</h3>
+            <p data-lang="zh">支援同 Wi-Fi 掃描 QR Code 雙機點對點直連同步與 JSON 完整備份；內建曜石極黑、羊皮紙暖光、極簡薄荷、深海沉浸等深夜讀書護眼配色。</p>
+            <p data-lang="en">Sync directly across devices over local Wi-Fi via ephemeral QR pairing, export portable JSON backups, and study comfortably with 5 eye-care themes.</p>
+            <p data-lang="ja">QRコードによるローカルWi-Fi端末間直接同期とJSONバックアップに対応。黒曜石ダークや羊皮紙ウォームなど深夜学習に優しい5テーマを搭載。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-Layer Scheduling Engine Box -->
+    <section id="engine" class="section">
+      <div class="container">
+        <div class="arch-box">
+          <div class="section-header" style="margin-bottom: 18px;">
+            <h2 data-lang="zh">純本地五層動態負載平衡引擎</h2>
+            <h2 data-lang="en">5-Layer Pure Mathematical Scheduling Engine</h2>
+            <h2 data-lang="ja">完全ローカル動作・5層動的負荷バランスエンジン</h2>
+            <p data-lang="zh">零外部 LLM 黑盒亂排、零網路延遲，所有重排與模擬均在裝置端毫秒級確定性完成，且每一步狀態變更皆支援時光機完整復原（Undo / Redo）。</p>
+            <p data-lang="en">Zero cloud AI hallucinations and zero network latency — every calculation is deterministic, runs in milliseconds on-device, and supports full Undo/Redo.</p>
+            <p data-lang="ja">外部クラウドAIのブラックボックスに頼らず、すべての再配分とシミュレーションを端末内でミリ秒単位で実行。全操作が Undo / Redo に対応。</p>
+          </div>
+
+          <div class="engine-steps">
+            <div class="engine-step">
+              <div class="step-num">Layer 01 · Capacity</div>
+              <h4 data-lang="zh">真實容量層</h4>
+              <h4 data-lang="en">Net Capacity Ceiling</h4>
+              <h4 data-lang="ja">実効容量レイヤー</h4>
+              <p data-lang="zh">由每週作息骨架與單日例外計算每日淨可用分鐘數，即時判定安全／警戒／超載。</p>
+              <p data-lang="en">Subtracts work, commute, and family blocks to compute true daily net minutes.</p>
+              <p data-lang="ja">週間ルーティンと例外予定から各日の純可処分分数を算出。</p>
+            </div>
+
+            <div class="engine-step">
+              <div class="step-num">Layer 02 · Amortization</div>
+              <h4 data-lang="zh">逆向加權攤提層</h4>
+              <h4 data-lang="en">Deadline Pacing</h4>
+              <h4 data-lang="ja">期限逆算配分レイヤー</h4>
+              <p data-lang="zh">以交付期限 D-Day 為錨點，依時間衰減與衝刺權重將剩餘頁數／題數逆向分攤至各日。</p>
+              <p data-lang="en">Anchors on D-Day milestones with time-decay冲刺 weighting across remaining days.</p>
+              <p data-lang="ja">目標期限を起点に、残り日数と重要度に応じて総量を逆算配分。</p>
+            </div>
+
+            <div class="engine-step">
+              <div class="step-num">Layer 03 · Assignment</div>
+              <h4 data-lang="zh">認知交錯配置層</h4>
+              <h4 data-lang="en">Cognitive Interleaving</h4>
+              <h4 data-lang="ja">認知インターリーブ層</h4>
+              <p data-lang="zh">切割為合理顆粒度的 <code>DailyChunk</code>，落實跨專案交錯與重度理論／輕量刷題疲勞分散。</p>
+              <p data-lang="en">Slices tasks into right-sized Daily Chunks with cross-topic variety and fatigue balancing.</p>
+              <p data-lang="ja">複数目標を交差配置し、重い理論学習と軽い問題演習の疲労を分散。</p>
+            </div>
+
+            <div class="engine-step">
+              <div class="step-num">Layer 04 · Calibration</div>
+              <h4 data-lang="zh">校準與蒙地卡羅層</h4>
+              <h4 data-lang="en">Monte Carlo Forecast</h4>
+              <h4 data-lang="ja">実績補正＆完走予測層</h4>
+              <p data-lang="zh">根據歷史打卡真實速率校準每頁／每題耗時，並以蒙地卡羅模擬預測考前如期完封機率。</p>
+              <p data-lang="en">Calibrates unit pace from check-in history and runs Monte Carlo completion simulations.</p>
+              <p data-lang="ja">実績速度から見積を自動補正し、モンテカルロ法で期限内完走確率を予測。</p>
+            </div>
+
+            <div class="engine-step">
+              <div class="step-num">Layer 05 · Rebalance</div>
+              <h4 data-lang="zh">順延與保衛降載層</h4>
+              <h4 data-lang="en">Rollover &amp; Descope</h4>
+              <h4 data-lang="ja">順延＆防衛デスコープ層</h4>
+              <p data-lang="zh">提供一鍵無痛順延（Rollover）與核心及格線保衛降載建議，全程保留原始意圖不竄改。</p>
+              <p data-lang="en">One-tap painless rollover and MVP scope trimming without mutating original task commitments.</p>
+              <p data-lang="ja">ワンタップ順延と合格コア範囲を守る負荷軽減提案で挫折を防止。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Matrix -->
+    <section id="compare" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-lang="zh">為什麼在職衝刺者選擇 MaxPace？</h2>
+          <h2 data-lang="en">How MaxPace Compares to Existing Planners</h2>
+          <h2 data-lang="ja">従来のスケジュール・勉強アプリとの決定的な違い</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>
+                  <span data-lang="zh">核心維度</span>
+                  <span data-lang="en">Capability</span>
+                  <span data-lang="ja">比較項目</span>
+                </th>
+                <th class="col-maxpace">MaxPace</th>
+                <th>
+                  <span data-lang="zh">雲端 AI 行事曆</span>
+                  <span data-lang="en">Cloud AI Calendars</span>
+                  <span data-lang="ja">クラウドAIカレンダー</span>
+                </th>
+                <th>
+                  <span data-lang="zh">傳統待辦清單</span>
+                  <span data-lang="en">Classic To-Do Apps</span>
+                  <span data-lang="ja">従来のToDoリスト</span>
+                </th>
+                <th>
+                  <span data-lang="zh">學生打卡計時器</span>
+                  <span data-lang="en">Student Study Timers</span>
+                  <span data-lang="ja">学生向け勉強タイマー</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span data-lang="zh">頁數／題數／章節總量自動攤提</span>
+                  <span data-lang="en">Page / Question / Chapter Slicing</span>
+                  <span data-lang="ja">ページ・問題数の自動日割り配分</span>
+                </td>
+                <td class="col-maxpace">✅ L1–L5 Native</td>
+                <td>❌ Meeting-centric</td>
+                <td>❌ Manual tasks</td>
+                <td>❌ Timer only</td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-lang="zh">加班未完無痛重排（零紅字羞辱）</span>
+                  <span data-lang="en">Guilt-Free 1-Tap Rollover</span>
+                  <span data-lang="ja">残業時のワンタップ再配分</span>
+                </td>
+                <td class="col-maxpace">✅ Instant Rollover</td>
+                <td>⚠️ Shifts meetings</td>
+                <td>❌ Red overdue pileup</td>
+                <td>❌ None</td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-lang="zh">實體書目錄本機 OCR 2.0 建檔</span>
+                  <span data-lang="en">On-Device Book TOC OCR 2.0</span>
+                  <span data-lang="ja">書籍目次の端末内 OCR 2.0 取込</span>
+                </td>
+                <td class="col-maxpace">✅ Vision / ML Kit</td>
+                <td>❌ None</td>
+                <td>❌ None</td>
+                <td>❌ None</td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-lang="zh">隱私架構（免帳號／100% 離線）</span>
+                  <span data-lang="en">100% Offline · Zero Account</span>
+                  <span data-lang="ja">完全オフライン・登録不要</span>
+                </td>
+                <td class="col-maxpace">✅ 100% On-Device</td>
+                <td>❌ Mandatory Cloud</td>
+                <td>❌ Cloud Account</td>
+                <td>❌ Social Account</td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-lang="zh">收費門檻與買斷彈性</span>
+                  <span data-lang="en">Annual Cost &amp; Lifetime Option</span>
+                  <span data-lang="ja">年間コスト＆買い切り有無</span>
+                </td>
+                <td class="col-maxpace">
+                  <span data-lang="zh"><strong>$14.99/年</strong> 或 <strong>$79.99 買斷</strong></span>
+                  <span data-lang="en"><strong>$14.99/yr</strong> or <strong>$79.99 Lifetime</strong></span>
+                  <span data-lang="ja"><strong>$14.99/年</strong> または <strong>$79.99 買い切り</strong></span>
+                </td>
+                <td>$204 – $348 / yr (No Lifetime)</td>
+                <td>$30 – $50 / yr (No Lifetime)</td>
+                <td>$20 / yr + Ads</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-lang="zh">誠實透明的方案設計，資料主權永遠歸你</h2>
+          <h2 data-lang="en">Transparent Pricing. 100% Data Sovereignty.</h2>
+          <h2 data-lang="ja">誠実で透明な料金体系。データの主権は常にあなたに。</h2>
+          <p data-lang="zh">免費基礎版永久開放完整五層排程核心；進階多目標並行與無限次自動化建檔可依考期自由選擇月繳、超值年繳或一次買斷。</p>
+          <p data-lang="en">The Free Basic tier gives you the full 5-layer scheduling core forever. Upgrade to Sprint Pass anytime for unlimited parallel goals, Monte Carlo depth, and unlimited OCR/LAN sync.</p>
+          <p data-lang="ja">無料ベーシック版でも5層エンジンのコア機能を永久に利用可能。複数資格の並行や無制限OCRには月額・お得な年額・買い切りから選べます。</p>
+        </div>
+
+        <div class="grid-4">
+          <!-- Free -->
+          <div class="card">
+            <span class="plan-pill">Free Forever</span>
+            <h3 data-lang="zh">Free 基礎衝刺版</h3>
+            <h3 data-lang="en">Free Basic</h3>
+            <h3 data-lang="ja">無料ベーシック</h3>
+            <div class="price-tag">$0</div>
+            <div class="price-note">
+              <span data-lang="zh">永久免費・免綁信用卡</span>
+              <span data-lang="en">Free forever · No sign-up</span>
+              <span data-lang="ja">永久無料・登録不要</span>
+            </div>
+            <ul class="check-list">
+              <li>
+                <span data-lang="zh">L1 作息骨架與真實容量天花板</span>
+                <span data-lang="en">L1 Life Skeleton &amp; Capacity Ceiling</span>
+                <span data-lang="ja">L1 週間ルーティン＆可処分時間計算</span>
+              </li>
+              <li>
+                <span data-lang="zh">最多同時 <strong>2 個</strong>啟用中目標期限排程</span>
+                <span data-lang="en">Up to <strong>2 active</strong> target deadlines</span>
+                <span data-lang="ja">同時に最大 <strong>2件</strong> の目標期限を計画</span>
+              </li>
+              <li>
+                <span data-lang="zh"><strong>無限次免費</strong> 10 秒免拍照快速範圍建檔</span>
+                <span data-lang="en"><strong>Unlimited</strong> 10s Rapid Scope Builder</span>
+                <span data-lang="ja">10秒高速範囲ビルダーは<strong>無制限無料</strong></span>
+              </li>
+              <li>
+                <span data-lang="zh">累計 3 次免費拍照 OCR ＋ 3 次免費區網同步 ＋ 完整 JSON 備份</span>
+                <span data-lang="en">3 free OCR imports + 3 free LAN syncs + full JSON backup</span>
+                <span data-lang="ja">無料OCR 3回＋無料LAN同期 3回＋JSONバックアップ</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Monthly -->
+          <div class="card">
+            <span class="plan-pill">Short Sprint</span>
+            <h3 data-lang="zh">Sprint Pro 月繳通行證</h3>
+            <h3 data-lang="en">Sprint Pro Monthly</h3>
+            <h3 data-lang="ja">Sprint Pro 月額パス</h3>
+            <div class="price-tag">$1.99 <small>/ mo</small></div>
+            <div class="price-note">
+              <span data-lang="zh">考前 30～60 天短期衝刺首選・隨時可取消</span>
+              <span data-lang="en">Ideal for 30–60 day exam crams · Cancel anytime</span>
+              <span data-lang="ja">試験直前1〜2ヶ月の短期集中に最適・いつでも解約可</span>
+            </div>
+            <ul class="check-list">
+              <li>
+                <span data-lang="zh">解鎖 <strong>無上限多目標／多考科</strong> 並行攤提</span>
+                <span data-lang="en"><strong>Unlimited</strong> parallel goals &amp; milestones</span>
+                <span data-lang="ja"><strong>無制限</strong>の複数目標・複数科目の並行配分</span>
+              </li>
+              <li>
+                <span data-lang="zh"><strong>無限次</strong> 本機相機／相簿 OCR 2.0 建檔</span>
+                <span data-lang="en"><strong>Unlimited</strong> on-device OCR 2.0 imports</span>
+                <span data-lang="ja">端末内 OCR 2.0 自動取込が<strong>回数無制限</strong></span>
+              </li>
+              <li>
+                <span data-lang="zh">L4 蒙地卡羅深度完封模擬 ＆ L5 智能降載</span>
+                <span data-lang="en">L4 Monte Carlo depth &amp; L5 Smart Descope</span>
+                <span data-lang="ja">L4 モンテカルロ完走予測＆L5 防衛デスコープ</span>
+              </li>
+              <li>
+                <span data-lang="zh"><strong>無限次</strong> 跨裝置同 Wi-Fi 點對點極速同步</span>
+                <span data-lang="en"><strong>Unlimited</strong> local Wi-Fi P2P sync</span>
+                <span data-lang="ja">同一Wi-Fi 端末間 P2P 高速同期が<strong>無制限</strong></span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Annual (Highlight) -->
+          <div class="card card-highlight">
+            <span class="plan-pill">★ Most Popular · Save 37%</span>
+            <h3 data-lang="zh">Sprint Pro 年繳通行證</h3>
+            <h3 data-lang="en">Sprint Pro Annual</h3>
+            <h3 data-lang="ja">Sprint Pro 年額パス</h3>
+            <div class="price-tag">$14.99 <small>/ yr</small></div>
+            <div class="price-note">
+              <span data-lang="zh">平均每月僅 ~$1.25 USD・跨年度備考超值主力</span>
+              <span data-lang="en">Just ~$1.25/mo · Best value for annual certifications</span>
+              <span data-lang="ja">月あたり約 $1.25・長期資格や論文執筆の定番プラン</span>
+            </div>
+            <ul class="check-list">
+              <li>
+                <span data-lang="zh">完整包含 Sprint Pro 全部五大進階引擎權益</span>
+                <span data-lang="en">Includes 100% of Sprint Pro features &amp; engines</span>
+                <span data-lang="ja">Sprint Pro の全プロ機能・無制限枠をすべて網羅</span>
+              </li>
+              <li>
+                <span data-lang="zh">比主流日程訂閱工具省下 <strong>50%～90%</strong> 年費</span>
+                <span data-lang="en"><strong>50%–90% cheaper</strong> than cloud planner subscriptions</span>
+                <span data-lang="ja">一般的な計画サブスクより年間コストを<strong>50%〜90%削減</strong></span>
+              </li>
+              <li>
+                <span data-lang="zh">支援同商店帳號跨裝置一鍵恢復購買</span>
+                <span data-lang="en">1-tap Restore Purchases across same-platform devices</span>
+                <span data-lang="ja">同一ストアアカウントでの機種変更・購入復元に完全対応</span>
+              </li>
+            </ul>
+            <div style="margin-top: 20px;">
+              <a class="btn btn-primary" style="width: 100%;" href="https://apps.apple.com/app/id6841962646" target="_blank" rel="noopener noreferrer">
+                <span data-lang="zh"> 前往 App Store 下載</span>
+                <span data-lang="en"> Get MaxPace on App Store</span>
+                <span data-lang="ja"> App Store で入手</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Lifetime -->
+          <div class="card">
+            <span class="plan-pill">One-Time Own Forever</span>
+            <h3 data-lang="zh">Sprint Pro 終身通行證</h3>
+            <h3 data-lang="en">Sprint Pro Lifetime</h3>
+            <h3 data-lang="ja">Sprint Pro 永久パス</h3>
+            <div class="price-tag">$79.99 <small>USD</small></div>
+            <div class="price-note">
+              <span data-lang="zh">一次買斷・免後續自動續訂扣款</span>
+              <span data-lang="en">One-time non-consumable · Zero recurring bills</span>
+              <span data-lang="ja">1回の買い切り・以後の自動更新課金なし</span>
+            </div>
+            <ul class="check-list">
+              <li>
+                <span data-lang="zh">專為討厭訂閱制的工程師與終身學習者設計</span>
+                <span data-lang="en">Built for subscription-free purists &amp; lifelong learners</span>
+                <span data-lang="ja">サブスク不要派のエンジニアや生涯学習者に最適</span>
+              </li>
+              <li>
+                <span data-lang="zh">永久解鎖無上限目標、OCR 2.0、L4/L5 與區網同步</span>
+                <span data-lang="en">Permanent unlock of all Sprint Pro engines &amp; updates</span>
+                <span data-lang="ja">すべての Pro エンジンと今後のアップデートを永久解放</span>
+              </li>
+              <li>
+                <span data-lang="zh">不到雲端 AI 日曆 3 個月月費，一次擁有終身主權</span>
+                <span data-lang="en">Less than 3 months of cloud AI calendars — yours forever</span>
+                <span data-lang="ja">クラウドAIカレンダー3ヶ月分未満で一生モノの環境を</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sovereignty-banner">
+          <span data-lang="zh">🛡️ <strong>到期降級零沒收保證</strong>：若訂閱到期且未續訂，系統僅回復免費版新增規模上限；您既有的所有目標專案、教材進度與歷史打卡紀錄 <strong>100% 完整保留</strong>，永久可檢視、打卡、重排與匯出 JSON 備份。詳見 <a href="./terms.html">服務與訂閱使用條款</a> 與 <a href="./privacy.html">隱私權政策</a>。</span>
+          <span data-lang="en">🛡️ <strong>Zero-Lockout Data Sovereignty Guarantee</strong>: If a subscription expires without renewal, MaxPace simply reverts to Free Basic creation limits — <strong>100% of your existing goals, tasks, and check-in history remain intact, editable, rebalanceable, and exportable</strong>. See <a href="./terms.html">Terms of Use</a> &amp; <a href="./privacy.html">Privacy Policy</a>.</span>
+          <span data-lang="ja">🛡️ <strong>データ人質化ゼロ保証</strong>：サブスクリプション終了後も無料版の新規上限に戻るだけで、作成済みの目標・タスク・チェックイン履歴は <strong>100% そのまま保持</strong>され、閲覧・編集・再配分・JSONバックアップ出力が永久に可能です。詳細は <a href="./terms.html">利用規約</a> と <a href="./privacy.html">プライバシーポリシー</a> をご覧ください。</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Android Coming Soon / Early Access Modal -->
+  <div id="android-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="android-modal-heading" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <span class="brand-badge">Android · Google Play Early Access</span>
+          <h3 id="android-modal-heading" class="modal-title">
+            <span data-lang="zh">MaxPace Android 版搶先體驗通知</span>
+            <span data-lang="en">MaxPace for Android Early Access</span>
+            <span data-lang="ja">MaxPace Android 版 先行テストのご案内</span>
+          </h3>
+        </div>
+        <button type="button" class="modal-close" data-close-android-modal aria-label="Close">×</button>
+      </div>
+
+      <p class="modal-lead" data-lang="zh">
+        MaxPace 雙平台採用 Kotlin Multiplatform 同源五層排程引擎打造，Android 版正準備啟動 Google Play 封閉測試招募。若您希望第一時間參與測試並獲得早鳥測試回饋，歡迎透過客服中心與我們聯繫！
+      </p>
+      <p class="modal-lead" data-lang="en">
+        Powered by the exact same Kotlin Multiplatform 5-layer engine as iOS, MaxPace for Android is preparing for Google Play Early Access testing. Reach out via our Support Center to join the early tester wave!
+      </p>
+      <p class="modal-lead" data-lang="ja">
+        iOS版と同一の Kotlin Multiplatform 5層エンジンを搭載した MaxPace Android 版は、現在 Google Play 先行テストの準備中です。先行テスト参加をご希望の方はサポート窓口よりお気軽にご連絡ください。
+      </p>
+
+      <div class="modal-steps">
+        <div class="modal-step">
+          <div class="modal-step-tag">Direct Contact · No Account Needed</div>
+          <h4 data-lang="zh">預約 Android 封閉測試名額</h4>
+          <h4 data-lang="en">Request Android Tester Invite</h4>
+          <h4 data-lang="ja">Android 先行テスト案内を受け取る</h4>
+          <p data-lang="zh">點擊下方按鈕前往支援中心來信登記您的 Google Play 信箱，測試通道開啟時將優先通知您。</p>
+          <p data-lang="en">Visit our Support Center to send a quick note with your Google Play email for priority invite access.</p>
+          <p data-lang="ja">下のボタンからサポートページへ進み、Google Play 用メールアドレスをお知らせください。</p>
+          <a class="btn btn-primary" href="./support.html">
+            <span data-lang="zh">前往客戶支援中心聯繫我們 ➔</span>
+            <span data-lang="en">Open Support Center ➔</span>
+            <span data-lang="ja">サポートセンターを開く ➔</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 Chris Su · MaxPace Dynamic Capacity Sprint Planner. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="./index.html">
+          <span data-lang="zh">首頁</span><span data-lang="en">Home</span><span data-lang="ja">ホーム</span>
+        </a>
+        <a href="./support.html">
+          <span data-lang="zh">技術支援與 FAQ</span><span data-lang="en">Support &amp; FAQ</span><span data-lang="ja">サポート・FAQ</span>
+        </a>
+        <a href="./privacy.html">
+          <span data-lang="zh">隱私權政策</span><span data-lang="en">Privacy Policy</span><span data-lang="ja">プライバシーポリシー</span>
+        </a>
+        <a href="./terms.html">
+          <span data-lang="zh">使用條款</span><span data-lang="en">Terms of Use</span><span data-lang="ja">利用規約</span>
+        </a>
+        <a href="https://github.com/aomeios/myplan-support/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

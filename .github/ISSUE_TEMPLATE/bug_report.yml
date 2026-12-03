@@ -1,0 +1,28 @@
+name: Bug Report / 問題回報
+description: Report a bug or scheduling edge case in MaxPace (iOS / Android)
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform / 平台
+      options:
+        - iOS
+        - Android
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: OS & App Version / 系統與 MaxPace 版本
+      placeholder: "e.g., iOS 18.7.12 · MaxPace 1.0 (2)"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce & Expected Behavior / 重現步驟與預期結果
+      placeholder: "1. Go to...\n2. Tap on...\n3. Observe..."
+    validations:
+      required: true
