@@ -98,6 +98,10 @@
     }
   }
 
+  var initialLang = detectInitialLang();
+  document.documentElement.setAttribute("data-active-lang", initialLang);
+  document.documentElement.setAttribute("lang", initialLang === "zh" ? "zh-Hant" : initialLang);
+
   document.addEventListener("DOMContentLoaded", function () {
     applyLang(detectInitialLang());
 
