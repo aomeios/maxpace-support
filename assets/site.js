@@ -92,7 +92,7 @@
       var ph = {
         zh: "搜尋常見問題（例如：順延、OCR 目錄、恢復購買、備份、重置、區網同步）...",
         en: "Search FAQs (e.g., Rollover, OCR, Restore Purchases, Backup, Reset, LAN Sync)...",
-        ja: "よくある質問を検索（例：順延、OCR 目次、購入の復元、バックアップ、リセット、LAN同期）..."
+        ja: "よくある質問を検索（例：繰り越し、OCR 目次、購入の復元、バックアップ、リセット、LAN同期）..."
       };
       searchInput.setAttribute("placeholder", ph[lang] || ph.en);
     }
