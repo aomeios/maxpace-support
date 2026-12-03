@@ -2,13 +2,21 @@
   var SUPPORTED = ["zh", "en", "ja"];
   var SUPPORT_EMAIL = "aomeios@yahoo.com.tw";
 
-  function detectInitialLang() {
+  function parseQueryLang() {
     try {
       var params = new URLSearchParams(window.location.search);
       var q = (params.get("lang") || "").toLowerCase();
       if (q.indexOf("zh") === 0) return "zh";
       if (q.indexOf("ja") === 0) return "ja";
       if (q.indexOf("en") === 0) return "en";
+    } catch (_) {}
+    return null;
+  }
+
+  function detectPreferredLang() {
+    var q = parseQueryLang();
+    if (q) return q;
+    try {
       var saved = localStorage.getItem("maxpace_site_lang");
       if (SUPPORTED.indexOf(saved) !== -1) return saved;
     } catch (_) {}
@@ -16,6 +24,28 @@
     if (nav.indexOf("zh") === 0) return "zh";
     if (nav.indexOf("ja") === 0) return "ja";
     return "en";
+  }
+
+  var htmlEl = document.documentElement;
+  var pageName = htmlEl.getAttribute("data-page") || "index";
+  var pageLang = htmlEl.getAttribute("data-page-lang") || "en";
+  var isRootGateway = htmlEl.getAttribute("data-root-gateway") === "true";
+
+  // Route root gateway or explicit ?lang= override to dedicated single-language page
+  var explicitLang = parseQueryLang();
+  if (isRootGateway) {
+    var target = detectPreferredLang();
+    if (explicitLang) {
+      try { localStorage.setItem("maxpace_site_lang", explicitLang); } catch (_) {}
+    }
+    if (target === "zh" || target === "ja" || explicitLang === "en") {
+      window.location.replace("./" + target + "/" + pageName + ".html" + (window.location.hash || ""));
+      return;
+    }
+  } else if (explicitLang && explicitLang !== pageLang) {
+    try { localStorage.setItem("maxpace_site_lang", explicitLang); } catch (_) {}
+    window.location.replace("../" + explicitLang + "/" + pageName + ".html" + (window.location.hash || ""));
+    return;
   }
 
   function buildMailtoHref(lang) {
@@ -26,7 +56,7 @@
         "您好，我需要協助排查以下問題：",
         "",
         "• 平台與系統版本（如 iOS 18.7 / Android 15）：",
-        "• 裝置型號（如 iPhone 16 Pro / Pixel 9）：",
+        "• 裝置型號（如 iPhone 16 / Android 手機）：",
         "• MaxPace 版本號（如 1.0）：",
         "• 問題發生步驟與畫面提示訊息：",
         "",
@@ -38,10 +68,10 @@
       body = [
         "以下の内容についてサポートをお願いします：",
         "",
-        "• OS とバージョン（例：iOS 18.7 / Android 15）：",
-        "• 端末モデル（例：iPhone 16 Pro / Pixel 9）：",
-        "• MaxPace バージョン（例：1.0）：",
-        "• 発生手順と表示メッセージ：",
+        "・OS とバージョン（例：iOS 18.7 / Android 15）：",
+        "・端末モデル（例：iPhone 16 / Android 端末）：",
+        "・MaxPace バージョン（例：1.0）：",
+        "・発生手順と表示メッセージ：",
         "",
         "---",
         "[プライバシー確認] 個人情報を含む未マスク画像等は添付していません。"
@@ -51,10 +81,10 @@
       body = [
         "Hello MaxPace Support,",
         "",
-        "• OS & Version (e.g., iOS 18.7 / Android 15):",
-        "• Device Model (e.g., iPhone 16 Pro / Pixel 9):",
-        "• MaxPace App Version (e.g., 1.0):",
-        "• Steps to Reproduce & Displayed Message:",
+        "- OS & Version (e.g., iOS 18.7 / Android 15):",
+        "- Device Model (e.g., iPhone 16 Pro / Pixel 9):",
+        "- MaxPace App Version (e.g., 1.0):",
+        "- Steps to Reproduce & Displayed Message:",
         "",
         "---",
         "[Privacy Check] No personal photos or unmasked private info attached."
@@ -63,53 +93,21 @@
     return "mailto:" + SUPPORT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   }
 
-  function applyLang(lang) {
-    if (SUPPORTED.indexOf(lang) === -1) lang = "en";
-    document.documentElement.setAttribute("data-active-lang", lang);
-    document.documentElement.setAttribute("lang", lang === "zh" ? "zh-Hant" : lang);
-    try {
-      localStorage.setItem("maxpace_site_lang", lang);
-    } catch (_) {}
-
-    var titleAttr = document.body.getAttribute("data-title-" + lang);
-    if (titleAttr) {
-      document.title = titleAttr;
-    }
-
-    var btns = document.querySelectorAll(".lang-btn");
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].classList.toggle("active", btns[i].getAttribute("data-set-lang") === lang);
+  document.addEventListener("DOMContentLoaded", function () {
+    var langLinks = document.querySelectorAll("[data-set-lang]");
+    for (var i = 0; i < langLinks.length; i++) {
+      langLinks[i].addEventListener("click", function () {
+        var chosen = this.getAttribute("data-set-lang");
+        if (SUPPORTED.indexOf(chosen) !== -1) {
+          try { localStorage.setItem("maxpace_site_lang", chosen); } catch (_) {}
+        }
+      });
     }
 
     var mailBtns = document.querySelectorAll("[data-mailto-template]");
-    var href = buildMailtoHref(lang);
+    var href = buildMailtoHref(pageLang);
     for (var j = 0; j < mailBtns.length; j++) {
       mailBtns[j].setAttribute("href", href);
-    }
-
-    var searchInput = document.getElementById("faq-search");
-    if (searchInput) {
-      var ph = {
-        zh: "搜尋常見問題（例如：順延、OCR 目錄、恢復購買、備份、重置、區網同步）...",
-        en: "Search FAQs (e.g., Rollover, OCR, Restore Purchases, Backup, Reset, LAN Sync)...",
-        ja: "よくある質問を検索（例：繰り越し、OCR 目次、購入の復元、バックアップ、リセット、LAN同期）..."
-      };
-      searchInput.setAttribute("placeholder", ph[lang] || ph.en);
-    }
-  }
-
-  var initialLang = detectInitialLang();
-  document.documentElement.setAttribute("data-active-lang", initialLang);
-  document.documentElement.setAttribute("lang", initialLang === "zh" ? "zh-Hant" : initialLang);
-
-  document.addEventListener("DOMContentLoaded", function () {
-    applyLang(detectInitialLang());
-
-    var btns = document.querySelectorAll(".lang-btn");
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].addEventListener("click", function () {
-        applyLang(this.getAttribute("data-set-lang"));
-      });
     }
 
     var copyBtns = document.querySelectorAll("[data-copy-email]");

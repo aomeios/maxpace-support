@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-page="support" data-page-lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <title>MaxPace — 技術支援與常見問題中心</title>
+  <meta name="description" content="MaxPace 官方客戶支援中心：免註冊信箱聯繫、備份還原與訂閱管理指南，以及 iOS 與 Android 常見問題解答。">
+  <link rel="canonical" href="https://aomeios.github.io/maxpace-support/zh/support.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://aomeios.github.io/maxpace-support/zh/support.html">
+  <link rel="alternate" hreflang="en" href="https://aomeios.github.io/maxpace-support/en/support.html">
+  <link rel="alternate" hreflang="ja" href="https://aomeios.github.io/maxpace-support/ja/support.html">
+  <link rel="alternate" hreflang="x-default" href="https://aomeios.github.io/maxpace-support/support.html">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="../assets/icon.png" alt="MaxPace 圖示">
+        <span>MaxPace</span>
+        <span class="brand-badge">技術支援</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html">產品首頁</a>
+        <a href="./index.html#engine">五層排程引擎</a>
+        <a href="./index.html#compare">差異比較</a>
+        <a href="./index.html#pricing">方案定價</a>
+        <a href="./support.html" class="active">技術支援</a>
+        <a href="./privacy.html">隱私權政策</a>
+        <a href="./terms.html">使用條款</a>
+      </nav>
+      <div class="lang-switcher" role="navigation" aria-label="語言切換">
+        <a href="./support.html" class="lang-btn active" data-set-lang="zh">繁體中文</a>
+        <a href="../en/support.html" class="lang-btn" data-set-lang="en">英文</a>
+        <a href="../ja/support.html" class="lang-btn" data-set-lang="ja">日文</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <h1>技術支援與常見問題中心</h1>
+        <p>無須註冊帳號即可直接透過電子郵件聯繫我們，或在下方即時搜尋排程、OCR 2.0、備份與訂閱相關解答。</p>
+      </div>
+
+      <div class="alert-info" role="note">
+        <h3><span>🛡️</span><span>本機優先隱私保護提醒</span></h3>
+        <p>MaxPace 不設雲端帳號伺服器，您的所有目標、作息與打卡紀錄均僅保存在您的個人裝置中。來信尋求協助時，只需告訴我們<strong>裝置型號、作業系統版本（如 iOS 18.7）與重現步驟</strong>即可，請勿夾帶含有個人隱私資訊之未遮罩照片。</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 52px;">
+        <div class="card card-highlight">
+          <div class="card-icon">✉️</div>
+          <h3>官方客服信箱（免登入，推薦一般用戶）</h3>
+          <p>點擊下方按鈕將自動開啟您的郵件軟體並帶入回報範本，或直接寄信至 <code>aomeios@yahoo.com.tw</code>。</p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px;">
+            <a class="btn btn-primary" data-mailto-template href="mailto:aomeios@yahoo.com.tw">撰寫支援信件（自動帶入範本）</a>
+            <button type="button" class="btn btn-outline" data-copy-email>複製信箱地址</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🛠️</div>
+          <h3>公開問題追蹤與功能建議</h3>
+          <p>歡迎於公開支援專區提交問題回報、實體書 OCR 目錄版型回饋或新功能建議。</p>
+          <div style="margin-top: auto; padding-top: 20px;">
+            <a class="btn btn-outline" href="https://github.com/aomeios/maxpace-support/issues" target="_blank" rel="noopener noreferrer">開啟公開問題回報區 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <section>
+        <div class="section-header" style="text-align: left; margin: 0 0 20px; max-width: none;">
+          <h2>常見問題解答</h2>
+        </div>
+
+        <div class="faq-search-wrap">
+          <input id="faq-search" type="search" class="faq-search" aria-label="搜尋常見問題" placeholder="搜尋常見問題（例如：順延、OCR 目錄、恢復購買、備份、重置、LAN 同步）...">
+        </div>
+
+        <div class="faq-list">
+          <details id="faq-quickstart" class="faq-item" open>
+            <summary>問題一：第一次開啟 MaxPace，建議按照什麼順序建立我的衝刺計畫？</summary>
+            <div class="faq-body">
+              <p>只需三步（約 1 分鐘）：① 前往<strong>「作息」</strong>套用上班族作息範本或調整平日工作、通勤、睡眠區塊，先確認每週真實剩餘可支配時間；② 前往<strong>「目標」</strong>建立目標專案（如 AWS SAA 或高考法制），使用「免拍照快速範圍建檔」或「掃描目錄建檔」輸入總頁數或總題數；③ 前往<strong>「衝刺」</strong>設定目標交付考期，回到<strong>「今日」</strong>即可看見自動配速好的每日建議切片！</p>
+            </div>
+          </details>
+
+          <details id="faq-rollover" class="faq-item">
+            <summary>問題二：臨時加班或生病沒做完今日切片怎麼辦？會不會累積一堆紅字逾期？</summary>
+            <div class="faq-body">
+              <p>完全不會！MaxPace 嚴格分離「原始總量承諾」與「動態每日切片」。只要點擊<strong>「重新攤提進度」</strong>或左滑順延，系統會保留你原本的總頁數目標，自動將未完成進度平順重算分攤到後續剩餘的可支配時間中，零紅字羞辱感；若離考期極近導致超載，第五層引擎也會提供可一鍵復原的「及格門檻保衛降載」建議。</p>
+            </div>
+          </details>
+
+          <details id="faq-ocr" class="faq-item">
+            <summary>問題三：實體書目錄只有印「每章起始頁碼」（沒有結束頁碼），拍照 OCR 能自動算出每章頁數嗎？</summary>
+            <div class="faq-body">
+              <p>可以！MaxPace 的 OCR 2.0 引擎會自動將下一章的起始頁減 1 推算為上一章的結束頁；針對最後一章，您只需在批次審查表頂端填入<strong>「全書最後頁碼」</strong>並選擇一次目標專案，即可在兩步內完成整本書所有章節的起訖頁建檔，全程 100% 於手機本機辨識，照片絕不上傳雲端。</p>
+            </div>
+          </details>
+
+          <details id="faq-rapid-scope" class="faq-item">
+            <summary>問題四：如果手邊沒書或不想拍照，可以直接輸入「第 1～300 題」快速切分嗎？會扣免費 OCR 次數嗎？</summary>
+            <div class="faq-body">
+              <p>在「目標」分頁點擊<strong>「免拍照快速範圍建檔」</strong>，輸入教材名稱與起訖頁或題數（如 1 到 300），即可在 10 秒內自動切分並即時預覽每片預估時長。此功能<strong>完全不扣減免費 OCR 體驗配額，免費版用戶可永久無限次使用！</strong></p>
+            </div>
+          </details>
+
+          <details id="faq-backup-reset" class="faq-item">
+            <summary>問題五：如何備份資料、轉移到新手機，或執行「清除全部資料並重置系統」？</summary>
+            <div class="faq-body">
+              <p>重置前可在<strong>「覆盤」</strong>分頁匯出完整 JSON 備份（或透過同一區域網路 LAN 執行點對點直連同步）。若需清空當前裝置，請到<strong>「設定」</strong>選擇<strong>「清除全部資料並重置系統」</strong>並確認兩次；重置完成後可在「覆盤」匯入 JSON 備份，或至專業通行證頁面點擊「恢復購買」。系統級加密備份（iOS 系統雲端備份與 Android 系統自動備份）則依您的手機系統設定管理。</p>
+            </div>
+          </details>
+
+          <details id="faq-subscription" class="faq-item">
+            <summary>問題六：如何管理、取消訂閱或恢復購買？訂閱到期後既有目標會不見嗎？</summary>
+            <div class="faq-body">
+              <p>• <strong>管理或取消續訂</strong>：iOS 用戶請前往 <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener noreferrer">App Store 帳戶訂閱設定</a>（須於當期結束至少 24 小時前取消）；Android 用戶請前往 <a href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener noreferrer">Google Play 訂閱中心</a>。<br>• <strong>恢復購買</strong>：換機或重裝後，進入「設定 → MaxPace 專業通行證」點擊<strong>「恢復購買」</strong>即可自動驗證相同商店帳號之權益。<br>• <strong>到期零沒收保證</strong>：到期未續訂僅回復免費版新增上限，既有所有目標、任務與歷史打卡紀錄 100% 完整保留可讀可編可匯出。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="copy-toast" class="toast" role="status" aria-live="polite">✓ 已複製信箱：aomeios@yahoo.com.tw</div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 MaxPace 動態容量衝刺排程器・保留一切權利。</div>
+      <div class="footer-links">
+        <a href="./index.html">首頁</a>
+        <a href="./support.html">技術支援與常見問題</a>
+        <a href="./privacy.html">隱私權政策</a>
+        <a href="./terms.html">使用條款</a>
+        <a href="https://github.com/aomeios/maxpace-support/issues" target="_blank" rel="noopener noreferrer">公開問題回報區</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

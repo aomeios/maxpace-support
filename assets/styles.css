@@ -160,6 +160,9 @@ html[data-active-lang="ja"] .device-card img[data-lang="ja"] {
   gap: 2px;
 }
 .lang-btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
   border: none;
   background: transparent;
   color: var(--text-secondary);

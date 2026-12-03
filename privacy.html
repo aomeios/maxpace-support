@@ -1,20 +1,22 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-active-lang="zh">
+<html lang="en" data-page="privacy" data-page-lang="en" data-root-gateway="true">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
-  <title>MaxPace Privacy Policy — 隱私權政策 / プライバシーポリシー</title>
+  <title>MaxPace - Official Privacy Policy</title>
   <meta name="description" content="MaxPace Official Privacy Policy for iOS and Android. 100% local-first processing, zero personal data collection, zero tracking or ad SDKs.">
+  <link rel="canonical" href="https://aomeios.github.io/maxpace-support/privacy.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://aomeios.github.io/maxpace-support/zh/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://aomeios.github.io/maxpace-support/en/privacy.html">
+  <link rel="alternate" hreflang="ja" href="https://aomeios.github.io/maxpace-support/ja/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="https://aomeios.github.io/maxpace-support/privacy.html">
   <link rel="icon" type="image/png" href="./assets/favicon.png">
   <link rel="apple-touch-icon" href="./assets/icon.png">
   <link rel="stylesheet" href="./assets/styles.css">
   <script src="./assets/site.js" defer></script>
 </head>
-<body
-  data-title-zh="MaxPace 隱私權政策 — Privacy Policy"
-  data-title-en="MaxPace Official Privacy Policy"
-  data-title-ja="MaxPace プライバシーポリシー">
+<body>
   <header class="navbar">
     <div class="nav-inner">
       <a href="./index.html" class="brand">
@@ -23,36 +25,18 @@
         <span class="brand-badge">Privacy</span>
       </a>
       <nav class="nav-links">
-        <a href="./index.html">
-          <span data-lang="zh">產品首頁</span>
-          <span data-lang="en">Overview</span>
-          <span data-lang="ja">ホーム</span>
-        </a>
-        <a href="./index.html#engine">
-          <span data-lang="zh">五層排程引擎</span>
-          <span data-lang="en">5-Layer Engine</span>
-          <span data-lang="ja">5層エンジン</span>
-        </a>
-        <a href="./support.html">
-          <span data-lang="zh">技術支援與 FAQ</span>
-          <span data-lang="en">Support &amp; FAQ</span>
-          <span data-lang="ja">サポート・FAQ</span>
-        </a>
-        <a href="./privacy.html" class="active">
-          <span data-lang="zh">隱私權政策</span>
-          <span data-lang="en">Privacy</span>
-          <span data-lang="ja">プライバシー</span>
-        </a>
-        <a href="./terms.html">
-          <span data-lang="zh">使用條款</span>
-          <span data-lang="en">Terms</span>
-          <span data-lang="ja">利用規約</span>
-        </a>
+        <a href="./index.html">Overview</a>
+        <a href="./index.html#engine">5-Layer Engine</a>
+        <a href="./index.html#compare">Why MaxPace</a>
+        <a href="./index.html#pricing">Pricing</a>
+        <a href="./support.html">Support &amp; FAQ</a>
+        <a href="./privacy.html" class="active">Privacy</a>
+        <a href="./terms.html">Terms</a>
       </nav>
-      <div class="lang-switcher" role="group" aria-label="Language Switcher">
-        <button type="button" class="lang-btn active" data-set-lang="zh">繁中</button>
-        <button type="button" class="lang-btn" data-set-lang="en">EN</button>
-        <button type="button" class="lang-btn" data-set-lang="ja">日本語</button>
+      <div class="lang-switcher" role="navigation" aria-label="Language Switcher">
+        <a href="./zh/privacy.html" class="lang-btn" data-set-lang="zh">Traditional Chinese</a>
+        <a href="./en/privacy.html" class="lang-btn active" data-set-lang="en">English</a>
+        <a href="./ja/privacy.html" class="lang-btn" data-set-lang="ja">Japanese</a>
       </div>
     </div>
   </header>
@@ -60,97 +44,34 @@
   <main>
     <div class="container">
       <div class="page-header">
-        <h1 data-lang="zh">MaxPace 隱私權政策</h1>
-        <h1 data-lang="en">MaxPace Privacy Policy</h1>
-        <h1 data-lang="ja">MaxPace プライバシーポリシー</h1>
-        <p>
-          <span data-lang="zh">最後更新日期：2026-12-03 · 適用產品：MaxPace（iOS / Android）</span>
-          <span data-lang="en">Last Updated: 2026-12-03 · Applicable Product: MaxPace (iOS / Android)</span>
-          <span data-lang="ja">最終更新日：2026-12-03 ・ 対象製品：MaxPace（iOS / Android）</span>
-        </p>
+        <h1>MaxPace Privacy Policy</h1>
+        <p>Last Updated: 2026-12-03 - Applicable Product: MaxPace (iOS / Android)</p>
       </div>
 
-      <!-- Traditional Chinese -->
-      <article class="prose" data-lang="zh">
-        <h2>1. 本機優先（Local-First）與零個人資料收集</h2>
-        <p>MaxPace 為專為高壓目標衝刺者設計之本機優先動態負載平衡排程工具。<strong>我們不要求註冊帳號，亦不運作收集您排程內容的雲端後端伺服器；未植入任何第三方行為追蹤、分析（Analytics）或廣告 SDK（本官方網站亦零 Cookie、零外部追蹤腳本）。</strong></p>
-        <ul>
-          <li><strong>零個人身分資料收集</strong>：不收集、不儲存、不販售您的姓名、電子郵件、電話號碼、裝置識別碼或位置資訊。</li>
-          <li><strong>本機資料儲存</strong>：您的目標專案、進度模組、衝刺任務、作息骨架與打卡紀錄均儲存於裝置本機資料庫中。依您的系統設定，iCloud Backup 或 Android Auto Backup 可加密備份此資料庫。帳務快取存放於裝置專屬的 NoBackup 區域。</li>
-          <li><strong>本機完整清除權</strong>：您可在設定選擇「清除全部資料並重置系統」，並在兩次確認後清除這個裝置的規劃、打卡紀錄和偏好設定。已匯出的檔案、其他裝置的副本及系統備份由您各自管理。</li>
-        </ul>
-
-        <h2>2. 相機與圖片辨識（選用功能）</h2>
-        <ul>
-          <li>當您主動啟動教材目錄／作息表拍照 OCR 智慧建檔或掃描同步配對碼時，影像文字辨識全程於裝置本機（Apple Vision / Google ML Kit）執行，原始照片與辨識文字絕不上傳至任何外部伺服器。</li>
-        </ul>
-
-        <h2>3. 區域網路點對點同步（選用功能）</h2>
-        <ul>
-          <li>僅於您主動與同一 Wi-Fi 區域網路下之其他行動裝置（內建區網同步主機）或個人電腦端配對時，直接點對點傳輸目標、資源、任務、期限、作息、排程與打卡資料；一次性配對憑證（Token）僅駐留記憶體，絕不落盤或寫入備份檔案。</li>
-        </ul>
-
-        <h2>4. 應用程式內購買（Sprint Pass）與聯絡支援</h2>
-        <ul>
-          <li>Sprint Pass 通行證之付款、續訂與收據驗證完全由官方應用程式商店（Apple App Store <code>StoreKit 2</code> / Google Play <code>BillingClient</code>）直接處理。MaxPace 不會接觸或儲存您的信用卡號或帳單明細；本機僅保存經商店簽章驗證後之方案授權狀態以支援離線權益判定與跨裝置恢復購買。</li>
-          <li><strong>技術支援中心</strong>：<a href="./support.html">https://aomeios.github.io/myplan-support/support.html</a></li>
-          <li><strong>官方支援與隱私聯絡信箱</strong>：<a href="mailto:aomeios@yahoo.com.tw">aomeios@yahoo.com.tw</a></li>
-        </ul>
-      </article>
-
-      <!-- English -->
-      <article class="prose" data-lang="en">
+      <article class="prose">
         <h2>1. Local-First Privacy Commitment &amp; Zero Personal Data Collection</h2>
         <p>MaxPace is a local-first dynamic workload scheduler. <strong>We require no user accounts, operate no cloud servers that collect your schedule data, and embed zero third-party analytics, advertising, or behavioral tracking SDKs (this official website also uses zero cookies and zero external trackers).</strong></p>
         <ul>
           <li><strong>Zero Personal Data Collection</strong>: We do not collect, store, or sell your name, email address, phone number, device identifiers, or location.</li>
           <li><strong>On-Device Storage</strong>: Your goals, tracks, sprint commitments, life skeletons, and check-in history stay in your local database. Depending on your device settings, iCloud Backup or Android Auto Backup can include the database in encrypted system backups. Billing cache stays in device-only NoBackup storage.</li>
-          <li><strong>Local Data Erasure</strong>: You can erase plans, check-in history, and preferences on this device from Settings by confirming <em>Erase All Local Data and Reset</em> twice. Manage exported files, copies on other devices, and system backups separately.</li>
+          <li><strong>Local Data Erasure</strong>: You can erase plans, check-in history, and preferences on this device from Settings by confirming <em>Erase All Local Data and Reset</em> twice. Manage exported JSON files, copies on other devices, and system backups separately.</li>
         </ul>
 
         <h2>2. Camera &amp; On-Device OCR (Optional)</h2>
         <ul>
-          <li>When you initiate camera OCR import for resource outlines/daily routines or scan a sync QR code, recognition runs strictly on-device (Apple Vision / Google ML Kit). Raw images and recognized text never leave your device.</li>
+          <li>When you initiate camera OCR import for resource outlines or daily routines or scan a sync QR code, recognition runs strictly on-device (Apple Vision / Google ML Kit). Raw images and recognized text never leave your device.</li>
         </ul>
 
         <h2>3. Local Wi-Fi Peer-to-Peer Sync (Optional)</h2>
         <ul>
-          <li>Transfers goals, resources, commitments, deadlines, routines, schedules, and check-ins directly peer-to-peer over your local Wi-Fi network between mobile devices (built-in P2P sync host) or your desktop companion. Ephemeral one-time pairing tokens remain in memory only and are never persisted to disk or backups.</li>
+          <li>Transfers goals, resources, commitments, deadlines, routines, schedules, and check-ins directly peer-to-peer over your local LAN / Wi-Fi network between mobile devices (built-in P2P sync host) or your desktop companion. Ephemeral one-time pairing tokens remain in memory only and are never persisted to disk or backups.</li>
         </ul>
 
         <h2>4. In-App Purchases (Sprint Pass) &amp; Support Contact</h2>
         <ul>
           <li>All Sprint Pass payments, renewals, and receipt verifications are processed directly by Apple App Store (<code>StoreKit 2</code>) or Google Play (<code>BillingClient</code>). MaxPace never accesses or stores your payment card or billing details (only store-verified entitlement status is stored locally for offline access and purchase restoration).</li>
-          <li><strong>Support Center</strong>: <a href="./support.html">https://aomeios.github.io/myplan-support/support.html</a></li>
+          <li><strong>Support Center</strong>: <a href="./support.html">Open MaxPace Support Center</a></li>
           <li><strong>Official support &amp; privacy contact</strong>: <a href="mailto:aomeios@yahoo.com.tw">aomeios@yahoo.com.tw</a></li>
-        </ul>
-      </article>
-
-      <!-- Japanese -->
-      <article class="prose" data-lang="ja">
-        <h2>1. ローカルファースト設計と個人データ収集ゼロの約束</h2>
-        <p>MaxPace はローカルファーストの動的負荷分散スケジューラです。<strong>アカウント登録は不要であり、スケジュールデータを収集するクラウドサーバーは運用しておらず、第三者の解析・広告追跡 SDK も一切組み込まれていません（当公式サイトも Cookie・外部追跡ゼロです）。</strong></p>
-        <ul>
-          <li><strong>個人情報の収集なし</strong>：氏名、メールアドレス、電話番号、端末識別子、位置情報などを収集・保存・販売することはありません。</li>
-          <li><strong>端末内保存</strong>：目標プロジェクト、進捗モジュール、スプリント計画、日課骨格、チェックイン履歴は端末内のデータベースに保存されます。端末の設定に応じて、iCloud Backup または Android Auto Backup でデータベースを暗号化してバックアップできます。購入情報のキャッシュは端末専用の NoBackup 領域に保存します。</li>
-          <li><strong>端末内データの完全消去</strong>：設定から「すべての端末内データを消去してリセット」を選択し、2 回確認すると、この端末の計画、チェックイン履歴、設定が消去されます。出力済みファイル、他の端末のコピー、システムのバックアップは個別に管理してください。</li>
-        </ul>
-
-        <h2>2. カメラおよび端末内 OCR 自動取込（任意機能）</h2>
-        <ul>
-          <li>教材目次・日課スケジュールのカメラ OCR 取込や同期 QR コード読取を実行した際、文字認識は端末内（Apple Vision / Google ML Kit）でのみ処理され、元画像や認識テキストが外部サーバーへ送信されることはありません。</li>
-        </ul>
-
-        <h2>3. ローカルネットワーク（Wi-Fi P2P）同期（任意機能）</h2>
-        <ul>
-          <li>同一 Wi-Fi ネットワーク上の他のモバイル端末（内蔵 P2P 同期ホスト）または PC とペアリングした際のみ直接 P2P でデータを同期します。ワンタイムペアリングトークンはメモリ上でのみ保持され、ディスクやバックアップへ保存されません。</li>
-        </ul>
-
-        <h2>4. アプリ内課金（Sprint Pass）とお問い合わせ窓口</h2>
-        <ul>
-          <li>Sprint Pass の決済・自動更新・購入証明の検証は公式ストア（Apple App Store <code>StoreKit 2</code> / Google Play <code>BillingClient</code>）により直接処理され、MaxPace が決済カード情報を保持することはありません（オフライン判定と購入復元のために検証済み権限状態のみを端末内に保持します）。</li>
-          <li><strong>サポートセンター</strong>：<a href="./support.html">https://aomeios.github.io/myplan-support/support.html</a></li>
-          <li><strong>公式サポート窓口</strong>：<a href="mailto:aomeios@yahoo.com.tw">aomeios@yahoo.com.tw</a></li>
         </ul>
       </article>
     </div>
@@ -158,21 +79,13 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div>© 2026 Chris Su · MaxPace Dynamic Capacity Sprint Planner. All rights reserved.</div>
+      <div>(c) 2026 Chris Su - MaxPace Dynamic Capacity Sprint Planner. All rights reserved.</div>
       <div class="footer-links">
-        <a href="./index.html">
-          <span data-lang="zh">首頁</span><span data-lang="en">Home</span><span data-lang="ja">ホーム</span>
-        </a>
-        <a href="./support.html">
-          <span data-lang="zh">技術支援與 FAQ</span><span data-lang="en">Support &amp; FAQ</span><span data-lang="ja">サポート・FAQ</span>
-        </a>
-        <a href="./privacy.html">
-          <span data-lang="zh">隱私權政策</span><span data-lang="en">Privacy Policy</span><span data-lang="ja">プライバシーポリシー</span>
-        </a>
-        <a href="./terms.html">
-          <span data-lang="zh">使用條款</span><span data-lang="en">Terms of Use</span><span data-lang="ja">利用規約</span>
-        </a>
-        <a href="https://github.com/aomeios/myplan-support/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+        <a href="./index.html">Home</a>
+        <a href="./support.html">Support &amp; FAQ</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Use</a>
+        <a href="https://github.com/aomeios/maxpace-support/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
       </div>
     </div>
   </footer>

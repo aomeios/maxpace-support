@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja" data-page="support" data-page-lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <title>MaxPace — カスタマーサポート・よくある質問</title>
+  <meta name="description" content="MaxPace 公式サポートセンター：登録不要のメール窓口、バックアップと定期購入の管理手順、iOS・Android 向けよくある質問。">
+  <link rel="canonical" href="https://aomeios.github.io/maxpace-support/ja/support.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://aomeios.github.io/maxpace-support/zh/support.html">
+  <link rel="alternate" hreflang="en" href="https://aomeios.github.io/maxpace-support/en/support.html">
+  <link rel="alternate" hreflang="ja" href="https://aomeios.github.io/maxpace-support/ja/support.html">
+  <link rel="alternate" hreflang="x-default" href="https://aomeios.github.io/maxpace-support/support.html">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="../assets/icon.png" alt="MaxPace アイコン">
+        <span>MaxPace</span>
+        <span class="brand-badge">サポート</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html">ホーム</a>
+        <a href="./index.html#engine">5層エンジン</a>
+        <a href="./index.html#compare">他社比較</a>
+        <a href="./index.html#pricing">料金プラン</a>
+        <a href="./support.html" class="active">サポート</a>
+        <a href="./privacy.html">プライバシー</a>
+        <a href="./terms.html">利用規約</a>
+      </nav>
+      <div class="lang-switcher" role="navigation" aria-label="言語切替">
+        <a href="../zh/support.html" class="lang-btn" data-set-lang="zh">中国語（繁体字）</a>
+        <a href="../en/support.html" class="lang-btn" data-set-lang="en">英語</a>
+        <a href="./support.html" class="lang-btn active" data-set-lang="ja">日本語</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <h1>カスタマーサポート・ヘルプセンター</h1>
+        <p>アカウント登録不要で直接メールにてお問い合わせいただけます。下部の検索欄から計画作成・OCR 2.0・バックアップ・定期購入に関する回答もすぐに確認できます。</p>
+      </div>
+
+      <div class="alert-info" role="note">
+        <h3><span>🛡️</span><span>ローカル完結型プライバシーのご案内</span></h3>
+        <p>MaxPace はクラウドサーバーを持たず、すべての目標・日課・記録データはお客様の端末内にのみ保存されます。お問い合わせの際は<strong>端末モデル・OS バージョン（例：iOS 18.7）・再現手順</strong>のみお知らせください。個人情報を含む画像の添付は不要です。</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 52px;">
+        <div class="card card-highlight">
+          <div class="card-icon">✉️</div>
+          <h3>公式メールサポート（登録不要・推奨）</h3>
+          <p>下のボタンから環境情報テンプレート付きでメールを作成できます（宛先：<code>aomeios@yahoo.com.tw</code>）。</p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px;">
+            <a class="btn btn-primary" data-mailto-template href="mailto:aomeios@yahoo.com.tw">サポートメールを作成（テンプレート付）</a>
+            <button type="button" class="btn btn-outline" data-copy-email>メールアドレスをコピー</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🛠️</div>
+          <h3>公開フィードバック・不具合報告窓口</h3>
+          <p>公開トラッカーから不具合報告、書籍目次の認識レイアウト相談、新機能のご要望を投稿いただけます。</p>
+          <div style="margin-top: auto; padding-top: 20px;">
+            <a class="btn btn-outline" href="https://github.com/aomeios/maxpace-support/issues" target="_blank" rel="noopener noreferrer">公開フィードバック窓口を開く ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <section>
+        <div class="section-header" style="text-align: left; margin: 0 0 20px; max-width: none;">
+          <h2>よくある質問</h2>
+        </div>
+
+        <div class="faq-search-wrap">
+          <input id="faq-search" type="search" class="faq-search" aria-label="よくある質問を検索" placeholder="よくある質問を検索（例：繰り越し、OCR 目次、購入の復元、バックアップ、リセット、LAN 同期）...">
+        </div>
+
+        <div class="faq-list">
+          <details id="faq-quickstart" class="faq-item" open>
+            <summary>質問1：初めて使う場合、どの順番で計画を作成するのがおすすめですか？</summary>
+            <div class="faq-body">
+              <p>わずか3ステップ（約1分）で完了します：①<strong>「日課」</strong>タブで勤務・通勤・睡眠の時間帯を設定し、今週の正味可処分時間を確認します；②<strong>「目標」</strong>タブで資格や目標プロジェクトを作成し、「撮影なしで範囲を一括登録」または「目次 OCR 取込」で総ページ数・問題数を登録します；③<strong>「スプリント」</strong>タブで目標期限日を設定すると、<strong>「今日」</strong>タブに最適な日次チャンクが自動生成されます。</p>
+            </div>
+          </details>
+
+          <details id="faq-rollover" class="faq-item">
+            <summary>質問2：急な残業や体調不良で今日の分が終わらなかった場合はどうなりますか？</summary>
+            <div class="faq-body">
+              <p>赤字の「期限切れ」が溜まることはありません。元の目標総量はそのまま維持し、<strong>「進捗を再配分」</strong>をタップするだけで未消化分を残りの可処分時間へ自動的に再計算します。試験直前で残り時間が足りない場合は、第5層エンジンが合格コア範囲を守る負荷軽減提案（いつでも復元可能）を行います。</p>
+            </div>
+          </details>
+
+          <details id="faq-ocr" class="faq-item">
+            <summary>質問3：書籍の目次に「開始ページ」しか書かれていませんが、各章の終了ページも自動計算されますか？</summary>
+            <div class="faq-body">
+              <p>はい。MaxPace の OCR 2.0 は次の章の開始ページから前の章の終了ページを自動推論します。確認画面の上部で目標プロジェクトを1回選び<strong>「書籍の最終ページ」</strong>を入力するだけで、全章のページ範囲が一括で完成します（認識処理は100%端末内で完結します）。</p>
+            </div>
+          </details>
+
+          <details id="faq-rapid-scope" class="faq-item">
+            <summary>質問4：カメラを使わずに「1〜300問」を一括登録・分割できますか？無料 OCR 枠は消費しますか？</summary>
+            <div class="faq-body">
+              <p>「目標」タブの<strong>「撮影なしで範囲を一括登録」</strong>から開始・終了番号（例：1〜300）を入力するだけで10秒で一括分割できます。無料 OCR 体験枠は一切消費せず、無料ベーシック版でも<strong>永久に回数無制限</strong>でご利用いただけます。</p>
+            </div>
+          </details>
+
+          <details id="faq-backup-reset" class="faq-item">
+            <summary>質問5：データのバックアップ・機種変更時の移行・端末内リセットの方法は？</summary>
+            <div class="faq-body">
+              <p>リセット前に<strong>「振り返り」</strong>タブから JSON バックアップファイルを出力できます（同一 LAN 内の端末間直接同期も可能）。端末を初期化する場合は<strong>「設定 → すべての端末内データを消去してリセット」</strong>を選び2回確認してください。なお、端末内データをリセットしてもストアの定期購入は継続するため、プロパス画面の「購入を復元」からいつでも復元できます。</p>
+            </div>
+          </details>
+
+          <details id="faq-subscription" class="faq-item">
+            <summary>質問6：サブスクリプションの管理・解約・購入復元方法は？終了後は既存データはどうなりますか？</summary>
+            <div class="faq-body">
+              <p>・<strong>管理と解約</strong>：iOS は <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener noreferrer">App Store サブスクリプション設定</a>（期間終了の24時間前までに解約）、Android は <a href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener noreferrer">Google Play 定期購入センター</a> からいつでも手続き可能です。<br>・<strong>購入の復元</strong>：「設定 → MaxPace プロパス → 購入を復元」をタップしてください。<br>・<strong>データ保全保証</strong>：有効期限終了後も作成済みの目標・タスク・記録履歴は 100% 保持され、閲覧・編集・再配分・JSON バックアップ出力が可能です。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="copy-toast" class="toast" role="status" aria-live="polite">✓ コピーしました：aomeios@yahoo.com.tw</div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 MaxPace 動的負荷バランス計画・無断転載を禁じます。</div>
+      <div class="footer-links">
+        <a href="./index.html">ホーム</a>
+        <a href="./support.html">サポート・よくある質問</a>
+        <a href="./privacy.html">プライバシーポリシー</a>
+        <a href="./terms.html">利用規約</a>
+        <a href="https://github.com/aomeios/maxpace-support/issues" target="_blank" rel="noopener noreferrer">公開フィードバック窓口</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
