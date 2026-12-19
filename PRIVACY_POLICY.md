@@ -2,7 +2,7 @@
 
 **最後更新日期 / Last Updated / 最終更新日**：2026-12-03  
 **適用產品 / Applicable Product**：MaxPace（iOS / Android）  
-**官方支援信箱 / Support Contact / サポート窓口**：`aomeios@yahoo.com.tw`
+**官方支援信箱 / Support Contact / サポート窓口**：`aomeios.support@gmail.com`
 
 - 繁體中文單語網頁版：[https://aomeios.github.io/maxpace-support/zh/privacy.html](https://aomeios.github.io/maxpace-support/zh/privacy.html)
 - English Single-Language Web Version: [https://aomeios.github.io/maxpace-support/en/privacy.html](https://aomeios.github.io/maxpace-support/en/privacy.html)
@@ -26,7 +26,7 @@ MaxPace 為專為高壓目標衝刺者設計之本機優先動態負載平衡排
 
 ### 4. 應用程式內購買與聯絡支援
 - MaxPace 專業通行證之付款、續訂與收據驗證完全由官方應用程式商店（App Store 與 Google Play）直接處理。MaxPace 不會接觸或儲存您的信用卡號或帳單明細；本機僅保存經商店簽章驗證後之方案授權狀態以支援離線權益判定與跨裝置恢復購買。
-- 官方支援與隱私聯絡信箱：`aomeios@yahoo.com.tw`。
+- 官方支援與隱私聯絡信箱：`aomeios.support@gmail.com`。
 
 ---
 
@@ -46,7 +46,7 @@ MaxPace is a local-first dynamic workload scheduler. **We require no user accoun
 
 ### 4. In-App Purchases (Sprint Pass) & Support Contact
 - All Sprint Pass payments, renewals, and receipt verifications are processed directly by Apple App Store (`StoreKit 2`) or Google Play (`BillingClient`). MaxPace never accesses or stores your payment card or billing details (only store-verified entitlement status is stored locally for offline access and purchase restoration).
-- Official support & privacy contact: `aomeios@yahoo.com.tw`.
+- Official support & privacy contact: `aomeios.support@gmail.com`.
 
 ---
 
@@ -66,4 +66,4 @@ MaxPace はローカル完結型の動的負荷分散スケジューラです。
 
 ### 4. アプリ内課金とお問い合わせ窓口
 - MaxPace プロパスの決済・自動更新・購入証明の検証は公式ストア（App Store および Google Play）により直接処理され、MaxPace が決済カード情報を保持することはありません（オフライン判定と購入復元のために検証済み権限状態のみを端末内に保持します）。
-- 公式サポート窓口：`aomeios@yahoo.com.tw`。
+- 公式サポート窓口：`aomeios.support@gmail.com`。

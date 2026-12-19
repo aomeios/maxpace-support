@@ -2,7 +2,7 @@
 
 **最後更新日期 / Last Updated / 最終更新日**：2026-12-03  
 **適用產品 / Applicable Product**：MaxPace（iOS / Android）  
-**官方支援信箱 / Support Contact / サポート窓口**：`aomeios@yahoo.com.tw`
+**官方支援信箱 / Support Contact / サポート窓口**：`aomeios.support@gmail.com`
 
 - 繁體中文單語網頁版：[https://aomeios.github.io/maxpace-support/zh/terms.html](https://aomeios.github.io/maxpace-support/zh/terms.html)
 - English Single-Language Web Version: [https://aomeios.github.io/maxpace-support/en/terms.html](https://aomeios.github.io/maxpace-support/en/terms.html)
@@ -23,7 +23,7 @@
 ### 3. 到期降級零沒收保證（資料主權）與支援聯絡
 - 若訂閱到期且未續訂，系統僅回復免費規模上限（不再新增第 3 個以上啟用中目標期限或超額自動化匯入與同步），您既有的所有目標專案、衝刺任務與歷史打卡紀錄 100% 完整保留，可正常檢視、編輯、刪除、重排與匯出 JSON 備份。
 - 重置本機資料不會取消商店訂閱。可在 MaxPace 專業通行證頁面恢復同一商店帳號的購買項目。
-- 官方支援信箱：`aomeios@yahoo.com.tw`。
+- 官方支援信箱：`aomeios.support@gmail.com`。
 
 ---
 
@@ -40,7 +40,7 @@ By downloading or using MaxPace, you agree to these Terms of Use. The Free Basic
 ### 3. Data Sovereignty on Expiry & Support Contact
 - Upon subscription expiry without renewal, MaxPace reverts only to Free Basic scale limits; 100% of existing goals, sprint tasks, and check-in history remain intact, accessible, editable, deletable, rebalanceable, and exportable without data loss.
 - A local data reset leaves store subscriptions active. Use Restore Purchases in Sprint Pass with the same store account to recover eligible purchases.
-- Official support email: `aomeios@yahoo.com.tw`.
+- Official support email: `aomeios.support@gmail.com`.
 
 ---
 
@@ -57,4 +57,4 @@ MaxPace をご利用いただくことで本利用規約に同意したものと
 ### 3. 有効期限終了後のデータ保全保証とサポート窓口
 - サブスクリプション終了後も無料ベーシック版の新規上限に戻るのみで、作成済みの目標プロジェクト、タスク、記録履歴は 100% 保持され、閲覧・編集・削除・再配分・JSON バックアップ出力が可能です。
 - 端末内データをリセットしても、ストアのサブスクリプションは継続します。同じストアアカウントで MaxPace プロパス画面から購入を復元してください。
-- 公式サポート窓口：`aomeios@yahoo.com.tw`。
+- 公式サポート窓口：`aomeios.support@gmail.com`。

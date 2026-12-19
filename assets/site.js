@@ -1,6 +1,6 @@
 (function () {
   var SUPPORTED = ["zh", "en", "ja"];
-  var SUPPORT_EMAIL = "aomeios@yahoo.com.tw";
+  var SUPPORT_EMAIL = "aomeios.support@gmail.com";
 
   function parseQueryLang() {
     try {

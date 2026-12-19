@@ -6,7 +6,7 @@
   - 日本語：[https://aomeios.github.io/maxpace-support/ja/support.html](https://aomeios.github.io/maxpace-support/ja/support.html)
 - **Privacy Policy / 隱私權政策 / プライバシーポリシー**：[PRIVACY_POLICY.md](./PRIVACY_POLICY.md)
 - **Terms of Use / 使用條款 / 利用規約**：[TERMS_OF_USE.md](./TERMS_OF_USE.md)
-- **Contact / 聯絡信箱 / サポート窓口**：`aomeios@yahoo.com.tw`
+- **Contact / 聯絡信箱 / サポート窓口**：`aomeios.support@gmail.com`
 
 ## 備份與重置 / Backup and Reset / バックアップとリセット
 
