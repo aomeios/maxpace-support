@@ -1,5 +1,5 @@
 (function () {
-  var SUPPORTED = ["zh", "en", "ja"];
+  var SUPPORTED = ["zh", "en", "ja", "ko"];
   var SUPPORT_EMAIL = "aomeios.support@gmail.com";
 
   function parseQueryLang() {
@@ -8,6 +8,7 @@
       var q = (params.get("lang") || "").toLowerCase();
       if (q.indexOf("zh") === 0) return "zh";
       if (q.indexOf("ja") === 0) return "ja";
+      if (q.indexOf("ko") === 0) return "ko";
       if (q.indexOf("en") === 0) return "en";
     } catch (_) {}
     return null;
@@ -23,6 +24,7 @@
     var nav = (navigator.language || "en").toLowerCase();
     if (nav.indexOf("zh") === 0) return "zh";
     if (nav.indexOf("ja") === 0) return "ja";
+    if (nav.indexOf("ko") === 0) return "ko";
     return "en";
   }
 
@@ -38,7 +40,7 @@
     if (explicitLang) {
       try { localStorage.setItem("maxpace_site_lang", explicitLang); } catch (_) {}
     }
-    if (target === "zh" || target === "ja" || explicitLang === "en") {
+    if (target === "zh" || target === "ja" || target === "ko" || explicitLang === "en") {
       window.location.replace("./" + target + "/" + pageName + ".html" + (window.location.hash || ""));
       return;
     }
@@ -75,6 +77,19 @@
         "",
         "---",
         "[プライバシー確認] 個人情報を含む未マスク画像等は添付していません。"
+      ].join("\n");
+    } else if (lang === "ko") {
+      subject = "[MaxPace 고객 지원] 문의 및 제안 요약";
+      body = [
+        "안녕하세요, 아래 내용에 대해 도움이 필요합니다:",
+        "",
+        "- 기기 OS 및 버전 (예: iOS 18.7 / Android 15):",
+        "- 기기 모델명 (예: iPhone 16 / Galaxy S24):",
+        "- MaxPace 앱 버전 (예: 1.0):",
+        "- 발생 과정 및 화면에 표시된 메시지:",
+        "",
+        "---",
+        "[개인정보 확인] 민감한 개인정보가 포함된 사진이나 스크린샷은 첨부하지 않았습니다."
       ].join("\n");
     } else {
       subject = "[MaxPace Support] Issue or Feedback Summary";
@@ -134,52 +149,6 @@
         for (var k = 0; k < items.length; k++) {
           var text = items[k].textContent.toLowerCase();
           items[k].style.display = (!q || text.indexOf(q) !== -1) ? "" : "none";
-        }
-      });
-    }
-
-    var androidModal = document.getElementById("android-modal");
-    var lastModalTrigger = null;
-
-    function openAndroidModal(trigger) {
-      if (!androidModal) return;
-      lastModalTrigger = trigger || document.activeElement;
-      androidModal.classList.add("open");
-      androidModal.setAttribute("aria-hidden", "false");
-      document.body.classList.add("modal-open");
-      var closeBtn = androidModal.querySelector("[data-close-android-modal]");
-      if (closeBtn) closeBtn.focus();
-    }
-
-    function closeAndroidModal() {
-      if (!androidModal || !androidModal.classList.contains("open")) return;
-      androidModal.classList.remove("open");
-      androidModal.setAttribute("aria-hidden", "true");
-      document.body.classList.remove("modal-open");
-      if (lastModalTrigger && typeof lastModalTrigger.focus === "function") {
-        lastModalTrigger.focus();
-      }
-    }
-
-    if (androidModal) {
-      var openBtns = document.querySelectorAll("[data-open-android-modal]");
-      for (var m = 0; m < openBtns.length; m++) {
-        openBtns[m].addEventListener("click", function (e) {
-          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-          e.preventDefault();
-          openAndroidModal(this);
-        });
-      }
-      var closeBtns = androidModal.querySelectorAll("[data-close-android-modal]");
-      for (var x = 0; x < closeBtns.length; x++) {
-        closeBtns[x].addEventListener("click", closeAndroidModal);
-      }
-      androidModal.addEventListener("click", function (e) {
-        if (e.target === androidModal) closeAndroidModal();
-      });
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && androidModal.classList.contains("open")) {
-          closeAndroidModal();
         }
       });
     }
