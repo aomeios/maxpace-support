@@ -14,3 +14,5 @@ Official single-language isolated (`繁體中文` / `English` / `日本語` / `�
 - **Privacy Policy**: [zh](https://aomeios.github.io/maxpace-support/zh/privacy.html) · [en](https://aomeios.github.io/maxpace-support/en/privacy.html) · [ja](https://aomeios.github.io/maxpace-support/ja/privacy.html) · [ko](https://aomeios.github.io/maxpace-support/ko/privacy.html) ([Markdown](./PRIVACY_POLICY.md))
 - **Terms of Use**: [zh](https://aomeios.github.io/maxpace-support/zh/terms.html) · [en](https://aomeios.github.io/maxpace-support/en/terms.html) · [ja](https://aomeios.github.io/maxpace-support/ja/terms.html) · [ko](https://aomeios.github.io/maxpace-support/ko/terms.html) ([Markdown](./TERMS_OF_USE.md))
 - **Direct Support Email**: `aomeios.support@gmail.com`
+
+- **Complete 16-Chapter Video User Guide**: https://www.youtube.com/watch?v=YX38nMl8Ypo (Official Playlist: https://www.youtube.com/playlist?list=PLS7M6byOp0tY)
